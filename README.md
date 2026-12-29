@@ -12,6 +12,14 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+## Tests
+
+Run the plot-selection interaction tests with Node’s built-in test runner:
+
+```sh
+node --test tests/ub-industrial-park-game.test.js
+```
+
 ## GitHub Pages and custom domain
 
 GitHub Pages is configured to publish the `main` branch root at `kanadagroup.in`. The `CNAME` file keeps the custom domain attached.
