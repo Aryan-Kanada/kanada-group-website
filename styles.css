@@ -497,7 +497,7 @@
       .plot-game-intro .eyebrow { color: #d8dee6; }
       .plot-game-intro h1 { margin: 16px 0 13px; font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.25rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
       .plot-game-intro-copy > p { max-width: 440px; margin: 0; color: rgba(255,255,255,.74); }
-      .plot-game-options { display: grid; width: 100%; max-width: 380px; grid-template-columns: minmax(0, 1fr); gap: 14px; align-self: center; }
+      .plot-game-options { display: grid; width: 100%; max-width: 560px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; align-self: center; }
       .plot-game-option {
         display: grid;
         min-height: 160px;
