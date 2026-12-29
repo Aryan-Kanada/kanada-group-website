@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#13274f">
+    <meta name="description" content="Watch the UB Industrial Park project video in Bhavnagar, Gujarat.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>UB Industrial Park Video | Kanada Engineering &amp; Infrastructure</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="index.html#top" aria-label="Kanada Engineering and Infrastructure home">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span>Kanada Engineering &amp; Infrastructure</span>
+        </a>
+        <a class="game-back" href="index.html#projects">← Back to projects</a>
+      </nav>
+    </header>
+
+    <main class="project-video-page wrap">
+      <div class="project-video-heading">
+        <span class="eyebrow">UB Industrial Park</span>
+        <h1>Project video</h1>
+      </div>
+      <p class="project-video-hint" id="video-playback-hint">The video will start with sound when your browser allows it. If audible autoplay is blocked, choose “Play with sound.” Use the player controls to mute or pause while you explore.</p>
+      <div class="project-video-frame">
+        <video class="project-video-player" id="project-video" autoplay controls preload="auto" playsinline poster="assets/ub-industrial-park-video-poster.jpg" width="1280" height="720" aria-describedby="video-playback-hint">
+          <source src="assets/ub-industrial-park-video.mp4" type="video/mp4">
+          Your browser does not support HTML video. <a href="assets/ub-industrial-park-video.mp4">Open or download the video</a>.
+        </video>
+        <button class="video-play-with-sound" id="video-play-with-sound" type="button" hidden>▶ &nbsp; Play with sound</button>
+      </div>
+      <section class="video-explore" aria-labelledby="video-explore-title">
+        <div class="video-explore-copy">
+          <span class="eyebrow">Keep exploring</span>
+          <h2 id="video-explore-title">Discover UB Industrial Park</h2>
+          <p>Play the plot game or select a numbered plot to explore its area.</p>
+        </div>
+        <nav class="video-explore-links" aria-label="Explore UB Industrial Park">
+          <a class="video-explore-link" href="ub-industrial-park-3d-game.html">
+            <span><strong>Play the game</strong><small>Drive through UB Industrial Park in 3D</small></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="video-explore-link" href="ub-industrial-park-game.html#plot-selector">
+            <span><strong>Select a plot</strong><small>Jump straight to the 32 numbered plots</small></span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner wrap">
+        <p>© <span id="year">2026</span> Kanada Engineering &amp; Infrastructure.</p>
+        <p>Construction · RCC Roads · Bridges · Plotting</p>
+      </div>
+    </footer>
+    <script src="site.js" defer></script>
+    <script src="ub-industrial-park-video.js" defer></script>
+  </body>
+</html>

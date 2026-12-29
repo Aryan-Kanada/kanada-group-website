@@ -300,6 +300,8 @@
       }
       .project-type { color: var(--navy); font-size: .7rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
       .project-card h3 { margin: 20px 34px 0 0; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; }
+      .project-video { text-decoration: none; }
+      .project-video:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
       .project-arrow { position: absolute; right: 23px; bottom: 24px; color: var(--navy); font-size: 1.1rem; }
       .project-map {
         position: absolute;
@@ -312,6 +314,17 @@
         text-underline-offset: 4px;
       }
       .project-map:hover { color: #536687; }
+      .project-layout {
+        position: absolute;
+        bottom: 19px;
+        left: 23px;
+        color: var(--navy);
+        font-size: .76rem;
+        font-weight: 700;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+      .project-layout:hover { color: #536687; }
       .project-current { border-color: #aab8c7; background: #f1f3f5; }
       .project-current .project-type { color: var(--navy); }
 
@@ -443,4 +456,194 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+
+      .game-back {
+        color: var(--navy);
+        font-size: .84rem;
+        font-weight: 700;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+      .layout-page { min-height: calc(100vh - 130px); padding-block: 54px 64px; }
+      .layout-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+      .layout-heading h1, .plot-game-heading h1 {
+        margin: 14px 0 0;
+        color: var(--navy);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        line-height: 1.05;
+      }
+      .button-layout-game { flex: 0 0 auto; background: var(--navy); color: var(--white); }
+      .layout-map { display: block; border: 1px solid var(--line); background: #edf2fb; }
+      .layout-map img { display: block; width: 100%; height: auto; }
+      .layout-note { margin: 14px 0 0; color: var(--muted); font-size: .85rem; }
+      .plot-game-page { min-height: calc(100vh - 130px); padding-block: 48px 64px; }
+      .plot-game-intro {
+        display: grid;
+        grid-template-columns: .85fr 1.15fr;
+        align-items: center;
+        gap: 38px;
+        margin-bottom: 54px;
+        padding: clamp(28px, 5vw, 56px);
+        background: linear-gradient(125deg, var(--navy-deep), #263d69);
+        color: var(--white);
+      }
+      .plot-game-intro .eyebrow { color: #d8dee6; }
+      .plot-game-intro h1 { margin: 16px 0 13px; font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.25rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+      .plot-game-intro-copy > p { max-width: 440px; margin: 0; color: rgba(255,255,255,.74); }
+      .plot-game-options { display: grid; width: 100%; max-width: 380px; grid-template-columns: minmax(0, 1fr); gap: 14px; align-self: center; }
+      .plot-game-option {
+        display: grid;
+        min-height: 160px;
+        grid-template-columns: 48px 1fr 30px;
+        align-content: space-between;
+        align-items: end;
+        gap: 16px 12px;
+        padding: 21px;
+        border: 1px solid rgba(255,255,255,.3);
+        background: rgba(255,255,255,.08);
+        color: var(--white);
+        text-decoration: none;
+        transition: background .2s ease, transform .2s ease, border-color .2s ease;
+      }
+      .plot-game-option:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.72); background: rgba(255,255,255,.15); }
+      .plot-game-option:focus-visible { outline-color: #fff; }
+      .plot-option-icon { display: grid; width: 48px; height: 48px; grid-column: 1 / -1; place-items: center; border: 1px solid rgba(255,255,255,.3); color: #e2e5e9; }
+      .plot-option-icon svg { width: 25px; height: 25px; }
+      .plot-option-copy strong { display: block; font-size: .95rem; }
+      .plot-option-copy small { display: block; margin-top: 3px; color: rgba(255,255,255,.7); font-size: .76rem; }
+      .plot-option-arrow { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(255,255,255,.3); font-size: .88rem; }
+      .plot-selector { scroll-margin-top: 24px; }
+      .plot-selector-heading { margin-bottom: 22px; }
+      .plot-selector-heading h2 { margin: 12px 0 5px; color: var(--navy); font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; letter-spacing: -.035em; }
+      .plot-selector-heading > p { margin: 0; color: var(--muted); }
+      .plot-game {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        align-items: start;
+        gap: 24px;
+      }
+      .interactive-map-frame { overflow: hidden; border: 1px solid var(--line); background: #edf2fb; }
+      .interactive-map { display: block; width: 100%; height: auto; }
+      .plot-hotspot { cursor: pointer; outline: none; }
+      .plot-hit-area {
+        fill: transparent;
+        stroke: transparent;
+        stroke-width: 4px;
+        vector-effect: non-scaling-stroke;
+        transition: fill .15s ease, stroke .15s ease;
+      }
+      .plot-hotspot:hover .plot-hit-area,
+      .plot-hotspot:focus .plot-hit-area {
+        fill: rgba(255, 170, 30, .3);
+        stroke: #e48c00;
+      }
+      .plot-hotspot.is-selected .plot-hit-area { fill: rgba(19, 39, 79, .34); stroke: #13274f; stroke-width: 5px; }
+      .plot-selection { padding: 24px; border: 1px solid var(--line); background: #f1f3f5; }
+      .plot-selection h2 { margin: 16px 0 8px; color: var(--navy); font-family: var(--serif); font-size: 1.75rem; }
+      .plot-selection-status { min-height: 1.7em; margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+      .plot-contact-actions { display: grid; gap: 9px; }
+      .plot-contact-link {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        font-size: .82rem;
+        font-weight: 750;
+        text-decoration: none;
+        transition: background .2s ease, transform .2s ease;
+      }
+      .plot-contact-link:hover { transform: translateY(-1px); }
+      .plot-message-link { background: #167447; color: var(--white); }
+      .plot-message-link:hover { background: #105f3a; }
+      .plot-call-link { border-color: var(--navy); background: var(--white); color: var(--navy); }
+      .plot-call-link:hover { background: #e8edf4; }
+      .plot-game-note { margin: 18px 0 0; color: var(--muted); font-size: .78rem; }
+      .project-video-page { min-height: calc(100vh - 130px); padding-block: 54px 64px; }
+      .project-video-heading { margin-bottom: 12px; }
+      .project-video-heading h1 { margin: 14px 0 0; color: var(--navy); font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.05; }
+      .project-video-frame { position: relative; }
+      .project-video-player { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #101820; }
+      .project-video-hint { margin: 0 0 20px; color: var(--muted); font-size: .9rem; }
+      .video-play-with-sound:not([hidden]) {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        min-height: 52px;
+        padding: 0 22px;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(255,255,255,.6);
+        background: var(--navy);
+        color: var(--white);
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      .video-play-with-sound:hover { background: var(--navy-deep); }
+      .video-play-with-sound:focus-visible { outline-color: var(--white); }
+      .video-explore {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        align-items: center;
+        gap: 36px;
+        margin-top: 34px;
+        padding: clamp(25px, 4vw, 42px);
+        background: #f1f3f5;
+      }
+      .video-explore-copy h2 { margin: 13px 0 8px; color: var(--navy); font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; }
+      .video-explore-copy > p { margin: 0; color: var(--muted); font-size: .9rem; }
+      .video-explore-links { display: grid; gap: 10px; }
+      .video-explore-link {
+        display: flex;
+        min-height: 74px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 15px 18px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--navy);
+        text-decoration: none;
+        transition: border-color .2s ease, transform .2s ease;
+      }
+      .video-explore-link:hover { transform: translateX(3px); border-color: var(--navy); }
+      .video-explore-link strong, .video-explore-link small { display: block; }
+      .video-explore-link strong { font-size: .9rem; }
+      .video-explore-link small { margin-top: 3px; color: var(--muted); font-size: .78rem; }
+      .drive-game-body { min-height: 100vh; }
+      .drive-game-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+      .drive-game-main { height: calc(100vh - 82px); min-height: 420px; }
+      .drive-game-frame { display: block; width: 100%; height: 100%; border: 0; background: #c7e0f4; }
+
+      @media (max-width: 820px) {
+        .plot-game-intro { grid-template-columns: 1fr; gap: 28px; }
+        .plot-game { grid-template-columns: 1fr; }
+        .plot-selection { max-width: none; }
+        .video-explore { grid-template-columns: 1fr; gap: 23px; }
+      }
+      @media (max-width: 600px) {
+        .layout-page, .plot-game-page { padding-block: 34px 48px; }
+        .project-video-page { padding-block: 34px 48px; }
+        .drive-game-main { height: calc(100dvh - 70px); min-height: 360px; }
+        .drive-game-links { gap: 10px; }
+        .drive-game-links .game-back { font-size: .72rem; }
+        .layout-heading { align-items: flex-start; flex-direction: column; }
+        .button-layout-game { width: 100%; }
+        .plot-game-intro { gap: 24px; margin-bottom: 40px; padding: 25px 20px; }
+        .plot-game-options { grid-template-columns: 1fr; }
+        .plot-game-option { min-height: 130px; }
+        .interactive-map-frame { overflow-x: auto; }
+        .interactive-map { min-width: 720px; }
+        .plot-selection { padding: 20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .plot-hit-area { transition: none; }
       }

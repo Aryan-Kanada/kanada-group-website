@@ -1,6 +1,6 @@
 # Kanada Engineering & Infrastructure website
 
-A responsive static website for Kanada Engineering & Infrastructure in Bhavnagar, Gujarat. It highlights RCC roads, bridges, residential plotting developments, UB Industrial Park, Vasant Farm, and map links for the office and specified sites.
+A responsive static website for Kanada Engineering & Infrastructure in Bhavnagar, Gujarat. It highlights RCC roads, bridges, residential plotting developments, UB Industrial Park, Vasant Farm, and map links for the office and specified sites. The UB Industrial Park project title opens its video; its project pages include the layout, an interactive plot selector with WhatsApp and call enquiries, and a 3D drive game. Plot areas come from the indicative plan; availability and pricing require confirmation.
 
 ## Preview locally
 
