@@ -40,10 +40,34 @@
       .eyebrow::before { width: 25px; height: 2px; background: currentColor; content: ""; }
 
       .site-header {
-        position: relative;
+        position: sticky;
+        top: 0;
         z-index: 3;
         background: var(--white);
         color: var(--ink);
+        transition: box-shadow .25s ease, background .25s ease;
+      }
+      .site-header.is-scrolled {
+        background: rgba(255,255,255,.94);
+        box-shadow: 0 10px 35px rgba(12,25,53,.08);
+        backdrop-filter: blur(14px);
+      }
+      .scroll-progress {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        pointer-events: none;
+      }
+      .scroll-progress span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #91a1bc, #dce2ea);
+        transform: scaleX(0);
+        transform-origin: left;
       }
       .nav {
         display: flex;
@@ -102,8 +126,9 @@
         overflow: hidden;
         min-height: 610px;
         background:
-          linear-gradient(90deg, rgba(9,19,40,.44), transparent 68%),
-          linear-gradient(120deg, #13274f 0%, #263b67 60%, #566989 100%);
+          radial-gradient(circle at 82% 18%, rgba(159,175,202,.24), transparent 24%),
+          linear-gradient(90deg, rgba(9,19,40,.48), transparent 68%),
+          linear-gradient(120deg, #102248 0%, #1d3159 58%, #667793 100%);
         color: var(--white);
       }
       .hero::after {
@@ -135,6 +160,7 @@
         font-weight: 400;
         letter-spacing: -.055em;
         line-height: .99;
+        text-wrap: balance;
       }
       h1 em { color: #d8dee6; font-weight: 400; }
       .hero-copy {
@@ -146,6 +172,7 @@
       .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
       .button {
         display: inline-flex;
+        position: relative;
         min-height: 50px;
         align-items: center;
         justify-content: center;
@@ -155,12 +182,29 @@
         font-size: .84rem;
         font-weight: 700;
         text-decoration: none;
-        transition: transform .2s ease, background .2s ease;
+        overflow: hidden;
+        transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
       }
-      .button:hover { transform: translateY(-2px); }
+      .button::after {
+        position: absolute;
+        width: 40%;
+        height: 200%;
+        background: rgba(255,255,255,.16);
+        content: "";
+        transform: translateX(-260%) rotate(18deg);
+        transition: transform .55s ease;
+      }
+      .button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(12,25,53,.16); }
+      .button:hover::after { transform: translateX(360%) rotate(18deg); }
       .button-primary { background: var(--white); color: var(--navy-deep); }
       .button-secondary { border-color: rgba(255,255,255,.34); color: var(--white); }
-      .hero-art { position: relative; min-height: 400px; animation: rise-in .9s .12s both; }
+      .hero-art {
+        position: relative;
+        min-height: 400px;
+        transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0);
+        transition: transform .12s linear;
+        animation: rise-in .9s .12s both;
+      }
       .hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       .hero-art svg path:nth-child(3) { animation: road-flow 9s linear infinite; }
       .art-note {
@@ -222,9 +266,13 @@
         padding: 28px;
         border: 1px solid #d9dde2;
         background: var(--white);
-        transition: transform .25s ease, box-shadow .25s ease;
+        transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
       }
-      .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(19,39,79,.09); }
+      .service-card:hover {
+        border-color: #aab6c6;
+        transform: translateY(-8px);
+        box-shadow: 0 18px 45px rgba(19,39,79,.12);
+      }
       .service-icon {
         display: grid;
         width: 48px;
@@ -249,18 +297,24 @@
         overflow: hidden;
         border: 1px solid var(--line);
         background: var(--white);
-        transition: transform .25s ease, box-shadow .25s ease;
+        transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
       }
-      .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(19,39,79,.09); }
+      .project-card:hover {
+        border-color: #aab6c6;
+        transform: translateY(-8px);
+        box-shadow: 0 20px 44px rgba(19,39,79,.12);
+      }
       .project-image {
         position: relative;
         height: 150px;
         margin: -23px -23px 20px;
         overflow: hidden;
+        transition: filter .45s ease;
         background:
           linear-gradient(180deg, rgba(0,45,98,.05), rgba(0,24,52,.28)),
           linear-gradient(135deg, #e6e9ed, #aeb8c3);
       }
+      .project-card:hover .project-image { filter: saturate(1.08) contrast(1.02); }
       .project-image::before {
         position: absolute;
         right: 12%;
@@ -333,11 +387,45 @@
       .project-layout:hover { color: #536687; }
       .project-current { border-color: #aab8c7; background: #f1f3f5; }
       .project-current .project-type { color: var(--navy); }
+      .project-ub {
+        min-height: 280px;
+        justify-content: flex-start;
+      }
+      .project-ub .project-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .project-ub .project-layout,
+      .project-ub .project-map {
+        position: static;
+        flex: 0 0 auto;
+      }
+      .project-card::after {
+        position: absolute;
+        right: -45px;
+        bottom: -45px;
+        width: 90px;
+        height: 90px;
+        border: 1px solid rgba(19,39,79,.09);
+        border-radius: 50%;
+        content: "";
+        transition: transform .45s ease, border-color .45s ease;
+      }
+      .project-card:hover::after { border-color: rgba(19,39,79,.22); transform: scale(1.35); }
       @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes road-flow { to { stroke-dashoffset: -120; } }
       @keyframes signal { 50% { box-shadow: 0 0 0 7px rgba(226,229,233,.14); } }
       .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
       .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+      .service-card.reveal-on-scroll:nth-child(2),
+      .project-card.reveal-on-scroll:nth-child(2),
+      .project-card.reveal-on-scroll:nth-child(5) { transition-delay: .08s; }
+      .service-card.reveal-on-scroll:nth-child(3),
+      .project-card.reveal-on-scroll:nth-child(3),
+      .project-card.reveal-on-scroll:nth-child(6) { transition-delay: .16s; }
 
       .approach {
         display: grid;
@@ -350,6 +438,8 @@
         position: relative;
         min-height: 405px;
         overflow: hidden;
+        border-radius: 2px;
+        box-shadow: 0 24px 60px rgba(19,39,79,.12);
         background:
           linear-gradient(155deg, transparent 46%, #36495e 46%, #36495e 53%, transparent 53%),
           linear-gradient(25deg, transparent 30%, #8c98a5 30%, #8c98a5 37%, transparent 37%),
@@ -461,8 +551,15 @@
         .project-grid { grid-template-columns: 1fr; }
         .project-card { min-height: 150px; }
         .project-current { min-height: 205px; }
-        .project-current .project-layout, .project-current .project-map { position: static; align-self: flex-start; margin-top: 12px; }
+        .project-ub { min-height: 300px; }
+        .project-current .project-layout, .project-current .project-map { position: static; align-self: flex-start; }
         .project-current h3 { margin-bottom: 3px; }
+        .project-ub .project-actions {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 10px;
+        }
         .approach { padding-block: 66px; }
         .approach-visual { min-height: 260px; }
         .contact { padding-block: 64px; }
