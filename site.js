@@ -27,7 +27,9 @@ const revealTargets = document.querySelectorAll(
   ".intro, .service-card, .project-card, .approach-visual, .approach-content, .contact-inner",
 );
 
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if ("IntersectionObserver" in window && !reducedMotion) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -40,5 +42,44 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   revealTargets.forEach((target) => {
     target.classList.add("reveal-on-scroll");
     revealObserver.observe(target);
+  });
+}
+
+const progressBar = document.querySelector(".scroll-progress span");
+const siteHeader = document.querySelector(".site-header");
+
+function updateScrollEffects() {
+  const scrollTop = window.scrollY;
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? Math.min(scrollTop / scrollable, 1) : 0;
+
+  if (progressBar) {
+    progressBar.style.transform = `scaleX(${progress})`;
+  }
+
+  if (siteHeader) {
+    siteHeader.classList.toggle("is-scrolled", scrollTop > 12);
+  }
+}
+
+updateScrollEffects();
+window.addEventListener("scroll", updateScrollEffects, { passive: true });
+window.addEventListener("resize", updateScrollEffects);
+
+const hero = document.querySelector(".hero");
+const heroArt = document.querySelector(".hero-art");
+
+if (hero && heroArt && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+  hero.addEventListener("pointermove", (event) => {
+    const bounds = hero.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 12;
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 8;
+    heroArt.style.setProperty("--parallax-x", `${x}px`);
+    heroArt.style.setProperty("--parallax-y", `${y}px`);
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    heroArt.style.setProperty("--parallax-x", "0px");
+    heroArt.style.setProperty("--parallax-y", "0px");
   });
 }

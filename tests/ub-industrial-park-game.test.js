@@ -104,3 +104,12 @@ test("plot selection supports keyboard activation and provides the requested cal
   const page = readFileSync(path.join(__dirname, "..", "ub-industrial-park-game.html"), "utf8");
   assert.match(page, /href="tel:\+919879644324"/);
 });
+
+test("UB Industrial Park card keeps its title and actions in separate layout containers", () => {
+  const page = readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+
+  assert.match(
+    page,
+    /<h3><a class="project-video" href="ub-industrial-park-video\.html">UB Industrial Park<\/a><\/h3>\s*<div class="project-actions">[\s\S]*?Play the 3D game[\s\S]*?View location/,
+  );
+});
