@@ -14,6 +14,7 @@
 
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
+      ::selection { background: #dce2ea; color: var(--navy-deep); }
       body {
         margin: 0;
         color: var(--ink);
@@ -189,6 +190,7 @@
       }
       .hero-inner > div:first-child { animation: rise-in .75s both; }
       .hero .eyebrow { color: var(--accent-gray); }
+      .hero .eyebrow { animation: fade-in .7s .08s both; }
       h1 {
         max-width: 650px;
         margin: 24px 0 20px;
@@ -198,6 +200,7 @@
         letter-spacing: -.055em;
         line-height: .99;
         text-wrap: balance;
+        animation: headline-in .85s .16s both;
       }
       h1 em { color: #d8dee6; font-weight: 400; }
       .hero-copy {
@@ -205,8 +208,9 @@
         margin: 0;
         color: rgba(255,255,255,.73);
         font-size: 1.03rem;
+        animation: fade-in .75s .38s both;
       }
-      .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; animation: fade-in .75s .48s both; }
       .button {
         display: inline-flex;
         position: relative;
@@ -311,7 +315,7 @@
       }
       .section-heading h2 { max-width: 540px; }
       .section-heading > p { max-width: 360px; margin: 0 0 5px; color: var(--muted); }
-      .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
       .service-card {
         position: relative;
         min-height: 285px;
@@ -404,12 +408,12 @@
         height: 150px;
         margin: -23px -23px 20px;
         overflow: hidden;
-        transition: filter .45s ease;
+        transition: filter .45s ease, transform .55s cubic-bezier(.2,.7,.2,1);
         background:
           linear-gradient(180deg, rgba(0,45,98,.05), rgba(0,24,52,.28)),
           linear-gradient(135deg, #e6e9ed, #aeb8c3);
       }
-      .project-card:hover .project-image { filter: saturate(1.08) contrast(1.02); }
+      .project-card:hover .project-image { filter: saturate(1.08) contrast(1.02); transform: scale(1.015); }
       .project-image { background-size: 150% 150%; }
       .project-card:hover .project-image {
         background-position: 100% 50%;
@@ -516,6 +520,11 @@
       }
       .project-card:hover::after { border-color: rgba(19,39,79,.22); transform: scale(1.35); }
       @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes headline-in {
+        from { opacity: 0; transform: translateY(24px); clip-path: inset(0 0 28% 0); }
+        to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+      }
       @keyframes road-flow { to { stroke-dashoffset: -120; } }
       @keyframes signal { 50% { box-shadow: 0 0 0 7px rgba(226,229,233,.14); } }
       @keyframes ambient-orbit {
@@ -533,6 +542,8 @@
       .service-card.reveal-on-scroll:nth-child(3),
       .project-card.reveal-on-scroll:nth-child(3),
       .project-card.reveal-on-scroll:nth-child(6) { transition-delay: .16s; }
+      .service-card.reveal-on-scroll:nth-child(4),
+      .project-card.reveal-on-scroll:nth-child(4) { transition-delay: .24s; }
 
       .approach {
         display: grid;
@@ -551,6 +562,11 @@
           linear-gradient(155deg, transparent 46%, #36495e 46%, #36495e 53%, transparent 53%),
           linear-gradient(25deg, transparent 30%, #8c98a5 30%, #8c98a5 37%, transparent 37%),
           linear-gradient(145deg, #dce1e6 0 34%, #bbc4ce 34% 64%, #a7b2be 64%);
+        transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s ease;
+      }
+      .approach-visual:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 70px rgba(19,39,79,.16);
       }
       .approach-visual::before {
         position: absolute;
