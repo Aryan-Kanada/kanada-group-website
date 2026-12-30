@@ -66,6 +66,44 @@ updateScrollEffects();
 window.addEventListener("scroll", updateScrollEffects, { passive: true });
 window.addEventListener("resize", updateScrollEffects);
 
+const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']:not(.nav-contact)"));
+const navSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if (navLinks.length && "IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+    if (!visible) return;
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${visible.target.id}`);
+    });
+  }, { rootMargin: "-20% 0px -65%", threshold: [0.05, 0.25, 0.5] });
+
+  navSections.forEach((section) => navObserver.observe(section));
+}
+
+const spotlightCards = document.querySelectorAll(".service-card, .project-card");
+
+if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+  spotlightCards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--card-x", `${event.clientX - bounds.left}px`);
+      card.style.setProperty("--card-y", `${event.clientY - bounds.top}px`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--card-x", "50%");
+      card.style.setProperty("--card-y", "50%");
+    });
+  });
+}
+
 const hero = document.querySelector(".hero");
 const heroArt = document.querySelector(".hero-art");
 

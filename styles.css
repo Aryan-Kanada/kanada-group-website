@@ -106,7 +106,28 @@
         text-decoration: none;
         transition: color .2s ease;
       }
-      .nav-links a:hover { color: var(--navy); }
+      .nav-links a {
+        position: relative;
+      }
+      .nav-links a:not(.nav-contact)::after {
+        position: absolute;
+        right: 0;
+        bottom: -8px;
+        left: 0;
+        height: 1px;
+        background: var(--navy);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform .28s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a.is-active { color: var(--navy); }
+      .nav-links a:hover::after,
+      .nav-links a.is-active::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
       .nav-links .nav-contact {
         padding: 11px 17px;
         border: 1px solid var(--navy);
@@ -130,6 +151,22 @@
           linear-gradient(90deg, rgba(9,19,40,.48), transparent 68%),
           linear-gradient(120deg, #102248 0%, #1d3159 58%, #667793 100%);
         color: var(--white);
+      }
+      .hero::before {
+        position: absolute;
+        z-index: 0;
+        top: -38%;
+        right: -8%;
+        width: 620px;
+        height: 620px;
+        border: 1px solid rgba(220,226,234,.09);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 90px rgba(220,226,234,.025),
+          0 0 0 180px rgba(220,226,234,.018);
+        content: "";
+        animation: ambient-orbit 18s ease-in-out infinite alternate;
+        pointer-events: none;
       }
       .hero::after {
         position: absolute;
@@ -205,6 +242,20 @@
         transition: transform .12s linear;
         animation: rise-in .9s .12s both;
       }
+      .hero-art::after {
+        position: absolute;
+        right: 10%;
+        bottom: 8%;
+        width: 72%;
+        height: 30%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(3,12,29,.32), transparent 70%);
+        content: "";
+        filter: blur(12px);
+        transform: scaleX(.9);
+        animation: art-breathe 5s ease-in-out infinite;
+        pointer-events: none;
+      }
       .hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       .hero-art svg path:nth-child(3) { animation: road-flow 9s linear infinite; }
       .art-note {
@@ -262,17 +313,42 @@
       .section-heading > p { max-width: 360px; margin: 0 0 5px; color: var(--muted); }
       .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .service-card {
+        position: relative;
         min-height: 285px;
         padding: 28px;
         border: 1px solid #d9dde2;
         background: var(--white);
+        overflow: hidden;
         transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+      }
+      .service-card::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--navy), transparent);
+        content: "";
+        transform: scaleX(0);
+        transition: transform .45s ease;
+      }
+      .service-card::after {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(220px circle at var(--card-x, 50%) var(--card-y, 50%), rgba(19,39,79,.08), transparent 70%);
+        content: "";
+        opacity: 0;
+        transition: opacity .3s ease;
+        pointer-events: none;
       }
       .service-card:hover {
         border-color: #aab6c6;
         transform: translateY(-8px);
         box-shadow: 0 18px 45px rgba(19,39,79,.12);
       }
+      .service-card:hover::before { transform: scaleX(1); }
+      .service-card:hover::after { opacity: 1; }
+      .service-card > * { position: relative; z-index: 1; }
       .service-icon {
         display: grid;
         width: 48px;
@@ -280,6 +356,13 @@
         place-items: center;
         border: 1px solid #cbd1d8;
         color: var(--navy);
+        transition: background .35s ease, color .35s ease, border-color .35s ease, transform .35s ease;
+      }
+      .service-card:hover .service-icon {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: var(--white);
+        transform: rotate(-3deg);
       }
       .service-icon svg { width: 25px; height: 25px; }
       .service-card h3 { margin: 36px 0 10px; font-family: var(--serif); font-size: 1.7rem; font-weight: 400; }
@@ -299,6 +382,18 @@
         background: var(--white);
         transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
       }
+      .project-card::before {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        background: radial-gradient(260px circle at var(--card-x, 50%) var(--card-y, 50%), rgba(255,255,255,.26), transparent 68%);
+        content: "";
+        opacity: 0;
+        transition: opacity .3s ease;
+        pointer-events: none;
+      }
+      .project-card:hover::before { opacity: 1; }
+      .project-card > * { position: relative; z-index: 3; }
       .project-card:hover {
         border-color: #aab6c6;
         transform: translateY(-8px);
@@ -315,6 +410,11 @@
           linear-gradient(135deg, #e6e9ed, #aeb8c3);
       }
       .project-card:hover .project-image { filter: saturate(1.08) contrast(1.02); }
+      .project-image { background-size: 150% 150%; }
+      .project-card:hover .project-image {
+        background-position: 100% 50%;
+        filter: saturate(1.08) contrast(1.02);
+      }
       .project-image::before {
         position: absolute;
         right: 12%;
@@ -418,6 +518,13 @@
       @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes road-flow { to { stroke-dashoffset: -120; } }
       @keyframes signal { 50% { box-shadow: 0 0 0 7px rgba(226,229,233,.14); } }
+      @keyframes ambient-orbit {
+        from { transform: translate3d(0, 0, 0) scale(.96); }
+        to { transform: translate3d(-24px, 26px, 0) scale(1.04); }
+      }
+      @keyframes art-breathe {
+        50% { opacity: .65; transform: scaleX(1.05) translateY(-3px); }
+      }
       .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
       .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
       .service-card.reveal-on-scroll:nth-child(2),
@@ -568,7 +675,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        .hero-inner > div:first-child, .hero-art, .hero-art svg path:nth-child(3), .art-note-mark { animation: none !important; }
+        .hero-inner > div:first-child, .hero-art, .hero::before, .hero-art::after, .hero-art svg path:nth-child(3), .art-note-mark { animation: none !important; }
         .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
       }
 
