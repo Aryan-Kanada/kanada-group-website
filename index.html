@@ -44,17 +44,64 @@
           </div>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 600 440" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M56 344C169 298 252 278 343 231C420 192 473 153 559 91" stroke="#8292A4" stroke-width="138"/>
-              <path d="M56 344C169 298 252 278 343 231C420 192 473 153 559 91" stroke="#17385C" stroke-width="111"/>
-              <path d="M56 344C169 298 252 278 343 231C420 192 473 153 559 91" stroke="#E2E5E9" stroke-opacity=".9" stroke-width="2" stroke-dasharray="14 16"/>
-              <path d="M154 247L124 171M187 234L159 159M220 218L195 145M253 201L232 131" stroke="#E2E5E9" stroke-opacity=".55" stroke-width="4"/>
-              <path d="M300 298V218M348 276V195M396 250V169" stroke="#D4D9E0" stroke-width="4"/>
-              <path d="M286 218H411M286 218L300 198M411 218L396 198" stroke="#D4D9E0" stroke-width="4"/>
-              <circle cx="301" cy="218" r="8" fill="#E2E5E9"/>
-              <circle cx="396" cy="218" r="8" fill="#E2E5E9"/>
-              <path d="M87 95H221M87 110H181M87 125H202" stroke="white" stroke-opacity=".22"/>
-              <path d="M455 335H544M455 350H522" stroke="white" stroke-opacity=".22"/>
-              <path d="M513 62L548 79L513 96" stroke="#E2E5E9" stroke-width="2"/>
+              <defs>
+                <linearGradient id="scene-ground" x1="300" y1="0" x2="300" y2="440" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8695AA"/>
+                  <stop offset="1" stop-color="#415675"/>
+                </linearGradient>
+              </defs>
+              <g class="scene-camera">
+                <rect width="600" height="440" fill="url(#scene-ground)"/>
+                <path d="M0 276C108 238 181 276 270 230C382 172 463 196 600 120V440H0V276Z" fill="#65758C" fill-opacity=".62"/>
+                <path d="M0 316C114 278 200 319 305 261C415 200 501 235 600 166V440H0V316Z" fill="#394F6D" fill-opacity=".45"/>
+                <circle cx="483" cy="86" r="35" fill="#DCE2E8" fill-opacity=".18"/>
+                <path d="M40 71H196M40 84H150M405 352H548M430 365H518" stroke="white" stroke-opacity=".18"/>
+                <path id="build-route" d="M56 344C169 298 252 278 343 231C420 192 473 153 559 91"/>
+                <g class="development-block">
+                  <path d="M66 204V151L86 140L106 151V204H66Z" fill="#D5DCE4"/>
+                  <path d="M110 204V126L141 109L172 126V204H110Z" fill="#AEBBCC"/>
+                  <path d="M180 205V160L203 147L226 160V205H180Z" fill="#DDE2E8"/>
+                  <path d="M77 164H84V172H77ZM91 164H98V172H91ZM77 181H84V189H77ZM91 181H98V189H91ZM123 138H132V149H123ZM143 138H152V149H143ZM123 160H132V171H123ZM143 160H152V171H143ZM189 169H197V178H189ZM204 169H212V178H204Z" fill="#536987"/>
+                  <path d="M119 204V182H133V204M149 204V182H163V204" fill="#526783"/>
+                  <path d="M55 207H235" stroke="#DCE2E8" stroke-opacity=".45" stroke-width="2"/>
+                </g>
+                <g class="development-block development-block-late">
+                  <path d="M393 164V111L417 97L441 111V164H393Z" fill="#D4DCE5"/>
+                  <path d="M449 164V82L481 64L513 82V164H449Z" fill="#AEBBCC"/>
+                  <path d="M518 164V120L542 107L566 120V164H518Z" fill="#DDE2E8"/>
+                  <path d="M404 120H412V128H404ZM421 120H429V128H421ZM404 137H412V145H404ZM421 137H429V145H421ZM461 95H470V105H461ZM481 95H490V105H481ZM461 115H470V125H461ZM481 115H490V125H481ZM530 127H538V135H530ZM547 127H555V135H547Z" fill="#536987"/>
+                  <path d="M458 164V143H473V164M488 164V143H503V164" fill="#526783"/>
+                  <path d="M382 167H579" stroke="#DCE2E8" stroke-opacity=".45" stroke-width="2"/>
+                </g>
+                <g class="development-block development-homes">
+                  <path d="M88 307V278L109 260L130 278V307H88ZM137 294V264L158 246L179 264V294H137ZM495 257V227L517 209L539 227V257H495ZM541 237V208L562 190L583 208V237H541Z" fill="#D2D9E1"/>
+                  <path d="M104 307V288H114V307M153 294V275H163V294M510 257V238H521V257M556 237V219H567V237" fill="#596F8A"/>
+                  <path d="M81 308H188M488 258H590" stroke="#DCE2E8" stroke-opacity=".4" stroke-width="2"/>
+                </g>
+                <g class="road-construction">
+                  <path d="M56 344C169 298 252 278 343 231C420 192 473 153 559 91" stroke="#AEB9C8" stroke-width="138"/>
+                  <path d="M56 344C169 298 252 278 343 231C420 192 473 153 559 91" stroke="#17385C" stroke-width="111"/>
+                  <path class="road-centerline" d="M56 344C169 298 252 278 343 231C420 192 473 153 559 91" stroke="#E2E5E9" stroke-opacity=".9" stroke-width="2" stroke-dasharray="14 16"/>
+                </g>
+                <g class="road-machine">
+                  <animateMotion dur="4.1s" begin=".6s" fill="freeze" rotate="auto">
+                    <mpath href="#build-route"/>
+                  </animateMotion>
+                  <path d="M-24 8H18L25 17H-28L-24 8Z" fill="#E9AD51" stroke="#273A55" stroke-width="2"/>
+                  <path d="M-12 -6H8L16 8H-17L-12 -6Z" fill="#E9AD51" stroke="#273A55" stroke-width="2"/>
+                  <path d="M-8 -3H3V5H-12L-8 -3Z" fill="#D8E0E8"/>
+                  <circle cx="-18" cy="18" r="6" fill="#273A55"/>
+                  <circle cx="16" cy="18" r="6" fill="#273A55"/>
+                  <circle cx="-18" cy="18" r="2.5" fill="#BBC5D1"/>
+                  <circle cx="16" cy="18" r="2.5" fill="#BBC5D1"/>
+                </g>
+                <g class="scene-greenery" fill="#AFC1B7">
+                  <circle cx="243" cy="177" r="9"/><circle cx="243" cy="166" r="7"/>
+                  <circle cx="365" cy="119" r="10"/><circle cx="365" cy="106" r="7"/>
+                  <circle cx="316" cy="346" r="9"/><circle cx="316" cy="334" r="7"/>
+                  <path d="M241 177V189M363 119V132M314 346V359" stroke="#C8D0D8" stroke-width="3"/>
+                </g>
+              </g>
             </svg>
             <div class="art-note"><span class="art-note-mark"></span><span>Roads · RCC · Bridges</span></div>
           </div>

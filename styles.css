@@ -242,6 +242,7 @@
       .hero-art {
         position: relative;
         min-height: 400px;
+        overflow: hidden;
         transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0);
         transition: transform .12s linear;
         animation: rise-in .9s .12s both;
@@ -261,7 +262,26 @@
         pointer-events: none;
       }
       .hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .hero-art svg path:nth-child(3) { animation: road-flow 9s linear infinite; }
+      .scene-camera {
+        transform-box: view-box;
+        transform-origin: 72% 46%;
+        animation: scene-zoom 3s 4.55s cubic-bezier(.2,.75,.25,1) both;
+      }
+      .road-construction {
+        clip-path: inset(0 100% 0 0);
+        animation: road-build 4.1s .6s cubic-bezier(.2,.7,.25,1) forwards;
+      }
+      .road-centerline { animation: road-flow 2s 4.4s linear 2; }
+      .road-machine { opacity: 0; animation: machine-arrive .3s .55s ease-out forwards; }
+      .development-block {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: community-rise .85s 4.1s cubic-bezier(.2,.7,.25,1) forwards;
+      }
+      .development-block-late { animation-delay: 4.5s; }
+      .development-homes { animation-delay: 4.75s; }
+      .scene-greenery { animation: community-rise .8s 4.9s ease-out both; }
       .art-note {
         position: absolute;
         right: 2%;
@@ -291,6 +311,13 @@
         letter-spacing: -.045em;
         line-height: 1.04;
       }
+      .letter-heading { position: relative; padding-bottom: .35em; }
+      .heading-word { display: inline-block; white-space: nowrap; }
+      .heading-letter { display: inline-block; transition: opacity .28s ease, transform .42s cubic-bezier(.2,.7,.25,1); }
+      .letter-ready:not(.is-writing) .heading-letter { opacity: 0; transform: translateY(.38em); }
+      .is-writing .heading-letter { opacity: 1; transform: translateY(0); }
+      .letter-mixer { position: absolute; z-index: 1; bottom: -.25em; left: 0; width: 38px; height: 25px; opacity: 0; overflow: visible; pointer-events: none; }
+      .is-writing .letter-mixer { animation: mixer-write 1.55s ease-in-out forwards; }
       .intro-copy { align-self: end; padding-bottom: 5px; }
       .intro-copy p { margin: 0 0 17px; color: var(--muted); font-size: 1rem; }
       .text-link {
@@ -526,6 +553,18 @@
         to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
       }
       @keyframes road-flow { to { stroke-dashoffset: -120; } }
+      @keyframes road-build { to { clip-path: inset(0 0 0 0); } }
+      @keyframes machine-arrive { to { opacity: 1; } }
+      @keyframes community-rise {
+        from { opacity: 0; transform: translateY(12px) scale(.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes scene-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+      @keyframes mixer-write {
+        0% { left: 0; opacity: 0; }
+        8%, 84% { opacity: 1; }
+        100% { left: calc(100% - 38px); opacity: 0; }
+      }
       @keyframes signal { 50% { box-shadow: 0 0 0 7px rgba(226,229,233,.14); } }
       @keyframes ambient-orbit {
         from { transform: translate3d(0, 0, 0) scale(.96); }
@@ -691,7 +730,13 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        .hero-inner > div:first-child, .hero-art, .hero::before, .hero-art::after, .hero-art svg path:nth-child(3), .art-note-mark { animation: none !important; }
+        .hero-inner > div:first-child, .hero-art, .hero::before, .hero-art::after, .art-note-mark { animation: none !important; }
+        .scene-camera, .road-construction, .road-centerline, .road-machine, .development-block, .scene-greenery, .letter-mixer { animation: none !important; }
+        .road-construction { clip-path: none; }
+        .road-machine { opacity: 0; }
+        .development-block { opacity: 1; transform: none; }
+        .scene-greenery { opacity: 1; }
+        .letter-ready:not(.is-writing) .heading-letter { opacity: 1; transform: none; }
         .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
       }
 
